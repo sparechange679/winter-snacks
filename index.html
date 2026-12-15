@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,600&family=Henny+Penny&display=swap"
+          rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Winter Snacks — build a hot drink, decorate a gingerbread house, scale a cookie recipe and unwrap winter candy.">
+    <title>CodePen Challenge: Winter Snacks</title>
+</head>
+<body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+
+<header class="topbar">
+    <a class="brand" href="#top">🍪 Winter Snacks</a>
+    <nav aria-label="Sections">
+        <a href="#drinks">Hot drinks</a>
+        <a href="#gingerbread">Gingerbread</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#candy">Candy</a>
+    </nav>
+    <p class="served-pill" aria-live="polite">☕ Mugs served: <strong id="servedCount">0</strong></p>
+</header>
+
+<main id="top">
+    <!-- ☕ HERO + HOT DRINK BAR -->
+    <section class="hero" id="drinks" aria-labelledby="page-title">
+        <svg class="decor-cane decor-cane-left" viewBox="0 0 82 152" aria-hidden="true">
+            <path d="M32 148 V40 Q32 12 54 16 Q70 20 64 40" fill="none" stroke="#dcb98a" stroke-width="20"
+                  stroke-linecap="round"/>
+            <path d="M32 148 V40 Q32 12 54 16 Q70 20 64 40" fill="none" stroke="#fff" stroke-width="15"
+                  stroke-linecap="round"/>
+            <path d="M32 148 V40 Q32 12 54 16 Q70 20 64 40" fill="none" stroke="#c1272d" stroke-width="15"
+                  stroke-linecap="round" stroke-dasharray="13 17"/>
+        </svg>
+        <svg class="decor-cane decor-cane-right" viewBox="0 0 82 152" aria-hidden="true">
+            <path d="M32 148 V40 Q32 12 54 16 Q70 20 64 40" fill="none" stroke="#dcb98a" stroke-width="20"
+                  stroke-linecap="round"/>
+            <path d="M32 148 V40 Q32 12 54 16 Q70 20 64 40" fill="none" stroke="#fff" stroke-width="15"
+                  stroke-linecap="round"/>
+            <path d="M32 148 V40 Q32 12 54 16 Q70 20 64 40" fill="none" stroke="#214f3b" stroke-width="15"
+                  stroke-linecap="round" stroke-dasharray="13 17"/>
+        </svg>
+
+        <p class="eyebrow">❄️ Coming in from the snow? ❄️</p>
+        <h1 id="page-title">🍪 Winter <em>Snacks</em> ☕️</h1>
+        <p class="lead">
+            A steaming mug, a gingerbread house, a batch of brown-butter cookies and a jar of
+            foil-wrapped candy — pick your flavors, make a delicious mess, and serve it all up.
+        </p>
+
+        <div class="drink-lab">
+            <!-- Mug stage -->
+            <div class="mug-stage" id="mugStage">
+                <p class="stage-tag">Your mug, illustrated in SVG</p>
+                <svg class="mug-svg has-marshmallow has-whip has-cinnamon" id="drinkMug" viewBox="0 0 440 370"
+                     role="img" aria-label="An illustrated mug of your chosen winter drink, with your chosen toppings">
+                    <defs>
+                        <linearGradient id="mugGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#fffaf0"/>
+                            <stop offset="1" stop-color="#f2d9b8"/>
+                        </linearGradient>
+                        <linearGradient id="saucerGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="1" stop-color="#eeddc2"/>
+                        </linearGradient>
+                        <clipPath id="mugClip">
+                            <path d="M118 116 L132 260 Q139 294 220 294 Q301 294 308 260 L322 116 Z"/>
+                        </clipPath>
+                    </defs>
+
+                    <!-- candy-cane stirrer (tucked behind the mug) -->
+                    <g class="topping topping-cane">
+                        <path d="M280 168 L332 52 Q356 26 354 60 Q352 80 333 74" fill="none" stroke="#dcb98a"
+                              stroke-width="22" stroke-linecap="round"/>
+                        <path d="M280 168 L332 52 Q356 26 354 60 Q352 80 333 74" fill="none" stroke="#ffffff"
+                              stroke-width="17" stroke-linecap="round"/>
+                        <path d="M280 168 L332 52 Q356 26 354 60 Q352 80 333 74" fill="none" stroke="#c1272d"
+                              stroke-width="17" stroke-linecap="round" stroke-dasharray="13 18"/>
+                    </g>
+
+                    <!-- steam -->
+                    <g class="steam-group" id="steamGroup" stroke="#c3d5df" stroke-width="8" fill="none"
+                       stroke-linecap="round">
+                        <path class="steam-path" d="M178 84 C162 62 192 50 178 24"/>
+                        <path class="steam-path steam-mid" d="M220 78 C204 54 234 44 220 14"/>
+                        <path class="steam-path steam-last" d="M262 84 C246 62 276 50 262 26"/>
+                    </g>
+
+                    <!-- saucer + shadow -->
+                    <ellipse cx="220" cy="326" rx="158" ry="20" fill="#7a3c14" opacity=".18"/>
+                    <ellipse cx="220" cy="314" rx="162" ry="27" fill="url(#saucerGrad)" stroke="#d9bd93"
+                             stroke-width="3"/>
+                    <ellipse cx="220" cy="311" rx="112" ry="17" fill="none" stroke="#c1272d" stroke-width="3"
+                             opacity=".45"/>
+
+                    <!-- handle -->
+                    <path d="M318 152 C378 146 392 208 322 230" fill="none" stroke="#d9bd93" stroke-width="27"
+                          stroke-linecap="round"/>
+                    <path d="M318 152 C378 146 392 208 322 230" fill="none" stroke="url(#mugGrad)" stroke-width="19"
+                          stroke-linecap="round"/>
+
+                    <!-- mug body -->
+                    <path d="M118 116 L132 260 Q139 294 220 294 Q301 294 308 260 L322 116 Z" fill="url(#mugGrad)"
+                          stroke="#a66a35" stroke-width="3"/>
+                    <g clip-path="url(#mugClip)" stroke="#c1272d" stroke-width="3" stroke-linecap="round" opacity=".5">
+                        <path d="M185 190 l0 22 M174 201 h22 M178 194 l14 14 M192 194 l-14 14"/>
+                        <path d="M255 230 l0 22 M244 241 h22 M248 234 l14 14 M262 234 l-14 14"/>
+                        <circle cx="168" cy="252" r="3.5" fill="#c1272d" stroke="none"/>
+                        <circle cx="278" cy="180" r="3.5" fill="#c1272d" stroke="none"/>
+                        <circle cx="220" cy="262" r="3.5" fill="#c1272d" stroke="none"/>
+                    </g>
+
+                    <!-- drink surface -->
+                    <ellipse id="drinkLiquid" cx="220" cy="118" rx="100" ry="21" fill="#5b2d16"/>
+                    <ellipse cx="184" cy="112" rx="36" ry="6" fill="#ffffff" opacity=".18"
+                             transform="rotate(-7 184 112)"/>
+
+                    <!-- cinnamon dust -->
+                    <g class="topping topping-cinnamon" fill="#8a4f1d">
+                        <circle cx="178" cy="118" r="3"/>
+                        <circle cx="196" cy="126" r="2.4"/>
+                        <circle cx="216" cy="114" r="3"/>
+                        <circle cx="238" cy="124" r="2.4"/>
+                        <circle cx="256" cy="116" r="3"/>
+                        <circle cx="207" cy="120" r="2"/>
+                        <circle cx="268" cy="126" r="2"/>
+                        <circle cx="187" cy="110" r="2"/>
+                    </g>
+
+                    <!-- orange twist -->
+                    <g class="topping topping-orange">
+                        <path d="M296 104 Q332 88 328 118 Q324 140 300 130" fill="none" stroke="#f59e32"
+                              stroke-width="10" stroke-linecap="round"/>
+                        <path d="M296 104 Q332 88 328 118 Q324 140 300 130" fill="none" stroke="#ffe2ae"
+                              stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+                    </g>
+
+                    <!-- star anise -->
+                    <g class="topping topping-anise">
+                        <g transform="translate(142 112) rotate(-14)">
+                            <polygon points="0,-19 5,-6 19,-6 9,3 13,17 0,9 -13,17 -9,3 -19,-6 -5,-6" fill="#6e3b16"
+                                     stroke="#47240b" stroke-width="2"/>
+                            <circle r="4" fill="#a0662a"/>
+                        </g>
+                    </g>
+
+                    <!-- whipped swirl + cherry -->
+                    <g class="topping topping-whip">
+                        <circle cx="188" cy="96" r="23" fill="#ffffff" stroke="#f0dfc8" stroke-width="3"/>
+                        <circle cx="222" cy="82" r="30" fill="#ffffff" stroke="#f0dfc8" stroke-width="3"/>
+                        <circle cx="254" cy="96" r="22" fill="#ffffff" stroke="#f0dfc8" stroke-width="3"/>
+                        <circle cx="222" cy="102" r="26" fill="#ffffff"/>
+                        <path d="M222 62 Q230 46 244 44" fill="none" stroke="#5b7d3a" stroke-width="4"
+                              stroke-linecap="round"/>
+                        <circle cx="222" cy="66" r="10" fill="#b3272d"/>
+                    </g>
+
+                    <!-- marshmallows (in front of the swirl, bobbing on the drink) -->
+                    <g class="topping topping-marshmallow">
+                        <g transform="rotate(-14 160 108)">
+                            <rect x="136" y="93" width="48" height="30" rx="11" fill="#ffffff" stroke="#e3cdaa"
+                                  stroke-width="3"/>
+                        </g>
+                        <g transform="rotate(9 272 108)">
+                            <rect x="248" y="93" width="48" height="30" rx="11" fill="#ffffff" stroke="#e3cdaa"
+                                  stroke-width="3"/>
+                        </g>
+                        <g transform="rotate(-4 220 116)">
+                            <rect x="197" y="102" width="46" height="28" rx="10" fill="#fffaf2" stroke="#e3cdaa"
+                                  stroke-width="3"/>
+                        </g>
+                    </g>
+                </svg>
+
+                <p class="mug-caption">
+                    <strong id="mugCaptionDrink">Hot Chocolate</strong>
+                    <span id="mugCaptionNote"> with marshmallows &amp; a whipped swirl</span>
+                </p>
+                <button class="btn btn-primary" id="serveBtn" type="button">Serve it! ☕</button>
+                <p class="stage-fine">Every serve makes the steam puff — go on, make another round.</p>
+            </div>
+
+            <!-- Controls -->
+            <div class="drink-controls">
+                <div class="control-block">
+                    <h2>Pick your drink</h2>
+                    <div class="choice-grid drink-choices" role="radiogroup" aria-label="Choose a hot drink">
+                        <label class="choice"><input type="radio" name="drink" value="chocolate" checked><span>🍫 Hot Chocolate</span></label>
+                        <label class="choice"><input type="radio" name="drink"
+                                                     value="coffee"><span>☕ Spiced Coffee</span></label>
+                        <label class="choice"><input type="radio" name="drink"
+                                                     value="tea"><span>🍵 Holiday Tea</span></label>
+                        <label class="choice"><input type="radio" name="drink"
+                                                     value="wine"><span>🍷 Mulled Wine</span></label>
+                    </div>
+                    <p class="drink-desc" id="drinkDesc">Dark, glossy and properly Chocolatey — the wintertime
+                        classic.</p>
+                </div>
+
+                <div class="control-block">
+                    <h2>Load it with toppings</h2>
+                    <div class="choice-row topping-choices">
+                        <label class="choice"><input type="checkbox" data-topping="marshmallow" checked><span>Marshmallows</span></label>
+                        <label class="choice"><input type="checkbox" data-topping="whip"
+                                                     checked><span>Whipped swirl</span></label>
+                        <label class="choice"><input type="checkbox" data-topping="cane"><span>Candy-cane stirrer</span></label>
+                        <label class="choice"><input type="checkbox" data-topping="cinnamon"
+                                                     checked><span>Cinnamon dust</span></label>
+                        <label class="choice"><input type="checkbox"
+                                                     data-topping="orange"><span>Orange twist</span></label>
+                        <label class="choice"><input type="checkbox"
+                                                     data-topping="anise"><span>Star anise</span></label>
+                    </div>
+                </div>
+
+                <div class="control-block sliders">
+                    <div class="slider-row">
+                        <label for="sweetRange">Sweetness</label>
+                        <input type="range" id="sweetRange" min="0" max="100" value="55">
+                        <output id="sweetOut" for="sweetRange">Classic cozy</output>
+                    </div>
+                    <div class="slider-row">
+                        <label for="spiceRange">Spice</label>
+                        <input type="range" id="spiceRange" min="0" max="100" value="35">
+                        <output id="spiceOut" for="spiceRange">Gently spiced</output>
+                    </div>
+                </div>
+
+                <div class="your-mug" aria-live="polite">
+                    <p class="your-mug-title">On the menu right now</p>
+                    <p id="yourMugText">Hot Chocolate with marshmallows, whipped swirl and cinnamon dust — classic cozy,
+                        gently spiced.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏠 GINGERBREAD HOUSE -->
+    <section class="section night-section" id="gingerbread" aria-labelledby="gingerbread-title">
+        <div class="container">
+            <p class="eyebrow eyebrow-light">✦ The Gingerbread Lab ✦</p>
+            <h2 class="section-title-light" id="gingerbread-title">Build a house you can eat</h2>
+            <p class="section-lead-light">Swap the icing, string up the lights, scatter the gumdrops — and shake the
+                snow globe when it needs a dusting.</p>
+
+            <div class="gingerbread-grid">
+                <div class="house-stage lights-on show-roof-snow show-wreath" id="houseStage" style="--icing:#fff6e8">
+                    <svg class="house-svg" id="houseSvg" viewBox="0 0 560 400" role="img"
+                         aria-label="A gingerbread house with a snowy roof, glowing windows and a wreath on the door">
+                        <defs>
+                            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#b06a2e"/>
+                                <stop offset="1" stop-color="#8a4f20"/>
+                            </linearGradient>
+                            <radialGradient id="glowGrad" cx=".5" cy=".45" r=".65">
+                                <stop offset="0" stop-color="#ffeaa6"/>
+                                <stop offset="1" stop-color="#ffb84d"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- snowy ground -->
+                        <ellipse cx="280" cy="368" rx="252" ry="30" fill="#ffffff" opacity=".92"/>
+                        <path d="M40 360 Q280 330 520 360 L520 382 Q280 402 40 382 Z" fill="#ffffff"/>
+
+                        <!-- pine trees -->
+                        <g>
+                            <polygon points="62,330 96,240 130,330" fill="#214f3b"/>
+                            <polygon points="70,286 96,214 122,286" fill="#2a644a"/>
+                            <polygon points="78,252 96,196 114,252" fill="#2a644a"/>
+                            <path d="M78 252 L96 196 L114 252 L102 244 L96 256 L88 244 Z" fill="#fff"/>
+                            <rect x="90" y="328" width="12" height="20" fill="#5b2c12"/>
+                        </g>
+                        <g>
+                            <polygon points="438,340 478,232 518,340" fill="#214f3b"/>
+                            <polygon points="448,284 478,204 508,284" fill="#2a644a"/>
+                            <polygon points="458,244 478,184 498,244" fill="#2a644a"/>
+                            <path d="M458 244 L478 184 L498 244 L486 234 L478 248 L469 234 Z" fill="#fff"/>
+                            <rect x="471" y="338" width="14" height="22" fill="#5b2c12"/>
+                        </g>
+
+                        <!-- chimney + smoke -->
+                        <g class="smoke-group" fill="#ffffff">
+                            <circle class="smoke-puff p1" cx="360" cy="62" r="9"/>
+                            <circle class="smoke-puff p2" cx="368" cy="50" r="12"/>
+                            <circle class="smoke-puff p3" cx="358" cy="74" r="7"/>
+                        </g>
+                        <g transform="rotate(10 352 105)">
+                            <rect x="334" y="78" width="36" height="62" fill="#8a4f27" stroke="#5b2c12"
+                                  stroke-width="3"/>
+                            <rect x="328" y="70" width="48" height="13" rx="4" fill="#6b3a18"/>
+                        </g>
+
+                        <!-- walls -->
+                        <rect x="165" y="192" width="230" height="152" rx="10" fill="url(#wallGrad)" stroke="#5b2c12"
+                              stroke-width="3"/>
+                        <g stroke="#5b2c12" stroke-width="2" opacity=".18">
+                            <path d="M205 200 V336"/>
+                            <path d="M245 200 V336"/>
+                            <path d="M315 200 V336"/>
+                            <path d="M355 200 V336"/>
+                        </g>
+
+                        <!-- roof -->
+                        <path d="M128 202 L280 92 L432 202 L404 202 L280 120 L156 202 Z" fill="#6b3a18" stroke="#47240b"
+                              stroke-width="3"/>
+                        <g class="decor-roof-snow">
+                            <path d="M150 188 L278 100 L290 112 L172 196 Z" fill="#fff"/>
+                            <path d="M292 108 L410 188 L388 196 L284 118 Z" fill="#fff"/>
+                            <circle cx="196" cy="158" r="10" fill="#fff"/>
+                            <circle cx="246" cy="126" r="9" fill="#fff"/>
+                            <circle cx="330" cy="128" r="9" fill="#fff"/>
+                            <circle cx="376" cy="160" r="10" fill="#fff"/>
+                        </g>
+                        <path d="M128 202 L280 92 L432 202" fill="none" stroke-width="10" stroke-linecap="round"
+                              class="icing-stroke"/>
+                        <!-- icing scallops along the eaves -->
+                        <g class="icing-fill">
+                            <circle cx="162" cy="204" r="8"/>
+                            <circle cx="192" cy="204" r="8"/>
+                            <circle cx="222" cy="204" r="8"/>
+                            <circle cx="252" cy="204" r="8"/>
+                            <circle cx="282" cy="204" r="8"/>
+                            <circle cx="312" cy="204" r="8"/>
+                            <circle cx="342" cy="204" r="8"/>
+                            <circle cx="372" cy="204" r="8"/>
+                            <circle cx="402" cy="204" r="8"/>
+                        </g>
+
+                        <!-- attic window -->
+                        <circle cx="280" cy="164" r="24" class="window-glass" stroke-width="6"/>
+                        <path d="M280 140 V188 M256 164 H304" stroke-width="5" class="icing-stroke"/>
+
+                        <!-- side windows -->
+                        <g>
+                            <rect x="188" y="228" width="50" height="54" rx="9" class="window-glass" stroke-width="6"/>
+                            <path d="M213 228 V282 M188 255 H238" stroke-width="5" class="icing-stroke"/>
+                            <rect x="322" y="228" width="50" height="54" rx="9" class="window-glass" stroke-width="6"/>
+                            <path d="M347 228 V282 M322 255 H372" stroke-width="5" class="icing-stroke"/>
+                        </g>
+
+                        <!-- candy-cane columns -->
+                        <g fill="none" stroke-width="9" stroke-linecap="round">
+                            <path d="M246 344 V272" stroke="#fff"/>
+                            <path d="M246 344 V272" stroke="#c1272d" stroke-dasharray="10 12"/>
+                            <path d="M314 344 V272" stroke="#fff"/>
+                            <path d="M314 344 V272" stroke="#c1272d" stroke-dasharray="10 12"/>
+                        </g>
+
+                        <!-- door -->
+                        <path d="M256 344 L256 270 Q280 244 304 270 L304 344 Z" fill="#5b2c12" stroke-width="6"
+                              class="icing-stroke"/>
+                        <circle cx="294" cy="310" r="5" fill="#eda33c"/>
+
+                        <!-- wreath -->
+                        <g class="decor-wreath">
+                            <circle cx="280" cy="286" r="20" fill="none" stroke="#2f7d4f" stroke-width="11"/>
+                            <g fill="#c1272d">
+                                <circle cx="280" cy="266" r="4"/>
+                                <circle cx="298" cy="278" r="4"/>
+                                <circle cx="292" cy="300" r="4"/>
+                                <circle cx="268" cy="300" r="4"/>
+                                <circle cx="262" cy="278" r="4"/>
+                            </g>
+                            <polygon points="280,306 268,316 280,322 292,316" fill="#c1272d"/>
+                        </g>
+
+                        <!-- generated decorations -->
+                        <g id="lightString"></g>
+                        <g id="gumdropGroup"></g>
+
+                        <!-- stepping stones -->
+                        <g fill="#e8dcc8" stroke="#c9b18a" stroke-width="2">
+                            <ellipse cx="280" cy="358" rx="24" ry="8"/>
+                            <ellipse cx="272" cy="374" rx="20" ry="7"/>
+                        </g>
+                    </svg>
+                    <div class="burst-layer" id="houseBurst" aria-hidden="true"></div>
+                </div>
+
+                <div class="house-controls">
+                    <div class="control-block">
+                        <h3>Icing color</h3>
+                        <div class="icing-row" role="group" aria-label="Choose icing colour">
+                            <button type="button" class="icing-btn is-active" data-icing="#fff6e8" aria-pressed="true">
+                                <span style="background:#fff6e8"></span>Classic white
+                            </button>
+                            <button type="button" class="icing-btn" data-icing="#ff8fab" aria-pressed="false"><span
+                                    style="background:#ff8fab"></span>Peppermint pink
+                            </button>
+                            <button type="button" class="icing-btn" data-icing="#7a3f1e" aria-pressed="false"><span
+                                    style="background:#7a3f1e"></span>Milk chocolate
+                            </button>
+                            <button type="button" class="icing-btn" data-icing="#ffb84d" aria-pressed="false"><span
+                                    style="background:#ffb84d"></span>Golden caramel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-block">
+                        <h3>Finishing touches</h3>
+                        <div class="toggle-list">
+                            <label class="choice choice-dark"><input type="checkbox" id="lightsToggle" checked><span>Twinkle lights</span></label>
+                            <label class="choice choice-dark"><input type="checkbox" id="roofSnowToggle" checked><span>Snowy roof</span></label>
+                            <label class="choice choice-dark"><input type="checkbox" id="wreathToggle" checked><span>Wreath on the door</span></label>
+                        </div>
+                    </div>
+
+                    <div class="house-actions">
+                        <button class="btn btn-gold" id="decorateBtn" type="button">✨ Surprise-decorate it</button>
+                        <button class="btn btn-ghost-light" id="shakeBtn" type="button">Shake the snow globe</button>
+                        <button class="btn btn-ghost-light" id="clearDecorBtn" type="button">Start again</button>
+                    </div>
+                    <p class="house-note" id="houseNote">Lights strung, gumdrops scattered, snow settled. Very
+                        respectable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🍪 COOKIE RECIPE -->
+    <section class="section" id="cookies" aria-labelledby="cookies-title">
+        <div class="container">
+            <p class="eyebrow">✦ From the recipe tin ✦</p>
+            <h2 class="section-title" id="cookies-title">Brown-butter chocolate chip cookies</h2>
+            <p class="section-lead">My favourite batch: crisp edges, soft middles, puddles of chocolate. Scale it, tap
+                the chips in, and run the one-minute demo bake.</p>
+
+            <div class="cookie-grid">
+                <div class="cookie-stage" id="cookieStage" style="--chip:#4a2410">
+                    <svg class="cookie-svg" id="cookieSvg" viewBox="0 0 380 340" role="img"
+                         aria-label="A stack of chocolate chip cookies">
+                        <ellipse cx="190" cy="300" rx="132" ry="18" fill="#7a3c14" opacity=".16"/>
+                        <g class="cookie-steam" id="cookieSteam" stroke="#ffffff" stroke-width="5" fill="none"
+                           stroke-linecap="round" opacity="0">
+                            <path d="M160 62 C150 46 168 38 160 22"/>
+                            <path d="M196 56 C186 38 206 32 196 12"/>
+                            <path d="M232 62 C222 46 240 38 232 22"/>
+                        </g>
+                        <circle class="cookie-base" cx="138" cy="172" r="102" fill="#c98436"/>
+                        <circle class="cookie-base" cx="244" cy="172" r="102" fill="#cf8d3e"/>
+                        <circle class="cookie-base main-cookie" id="mainCookie" cx="190" cy="186" r="114"
+                                fill="#dda04f"/>
+                        <g fill="#a86a2c" opacity=".35">
+                            <circle cx="150" cy="150" r="6"/>
+                            <circle cx="238" cy="226" r="7"/>
+                            <circle cx="214" cy="140" r="5"/>
+                            <circle cx="132" cy="216" r="6"/>
+                            <circle cx="262" cy="172" r="5"/>
+                            <circle cx="176" cy="252" r="6"/>
+                        </g>
+                        <g id="chipGroup"></g>
+                        <g fill="#c98436">
+                            <circle cx="96" cy="292" r="6"/>
+                            <circle cx="128" cy="302" r="4"/>
+                            <circle cx="278" cy="296" r="5"/>
+                            <circle cx="250" cy="306" r="3.5"/>
+                        </g>
+                    </svg>
+
+                    <div class="chip-controls">
+                        <p class="chip-label">Chip flavor</p>
+                        <div class="chip-row" role="group" aria-label="Choose chip flavour">
+                            <button type="button" class="chip-btn is-active" data-chip="#4a2410"
+                                    data-chipname="dark chocolate chips" aria-pressed="true">Dark
+                            </button>
+                            <button type="button" class="chip-btn" data-chip="#8a4f24"
+                                    data-chipname="milk chocolate chips" aria-pressed="false">Milk
+                            </button>
+                            <button type="button" class="chip-btn" data-chip="#f3e2b8"
+                                    data-chipname="white chocolate chips" aria-pressed="false">White
+                            </button>
+                            <button type="button" class="chip-btn" data-chip="#e56b8c"
+                                    data-chipname="ruby chocolate chips" aria-pressed="false">Ruby
+                            </button>
+                        </div>
+                        <div class="chip-actions">
+                            <button class="btn btn-primary" id="addChipBtn" type="button">Drop a chip 🍫</button>
+                            <button class="btn btn-ghost" id="resetChipsBtn" type="button">Tidy the tray</button>
+                        </div>
+                        <p class="chip-note" id="chipCount">8 chips on the cookie — an excellent ratio.</p>
+                    </div>
+                </div>
+
+                <article class="recipe-card">
+                    <p class="recipe-tape" aria-hidden="true"></p>
+                    <p class="recipe-kicker">Grandma-approved · freezer-friendly</p>
+                    <h3>Brown-Butter Chocolate Chip Cookies</h3>
+                    <p class="recipe-note">Browning the butter is the whole secret: nutty, toasty, unmistakable.</p>
+
+                    <div class="recipe-meta">
+                        <div><strong>Prep</strong><span>15 min</span></div>
+                        <div><strong>Chill</strong><span>30 min</span></div>
+                        <div><strong>Bake</strong><span>10–12 min</span></div>
+                    </div>
+
+                    <div class="scale-row">
+                        <label for="batchRange">Batch size</label>
+                        <input type="range" id="batchRange" min="6" max="48" step="6" value="12">
+                        <output id="batchOut" for="batchRange">12 cookies</output>
+                    </div>
+                    <p class="trays-note" id="traysNote">One baking tray’s worth. Two trays = a party.</p>
+
+                    <div class="recipe-columns">
+                        <div>
+                            <h4>Ingredients</h4>
+                            <ul class="ingredients">
+                                <li><span class="qty" data-base="350" data-unit="g">350 g</span> plain flour</li>
+                                <li><span class="qty" data-base="170" data-unit="g">170 g</span> unsalted butter,
+                                    browned
+                                </li>
+                                <li><span class="qty" data-base="200" data-unit="g">200 g</span> dark brown sugar</li>
+                                <li><span class="qty" data-base="100" data-unit="g">100 g</span> caster sugar</li>
+                                <li><span class="qty" data-base="2" data-unit="eggs">2</span> large eggs, room temp</li>
+                                <li><span class="qty" data-base="2" data-unit="tsp">2 tsp</span> vanilla extract</li>
+                                <li><span class="qty" data-base="1" data-unit="tsp">1 tsp</span> fine sea salt</li>
+                                <li><span class="qty" data-base="1" data-unit="tsp">1 tsp</span> bicarbonate of soda
+                                </li>
+                                <li><span class="qty" data-base="200" data-unit="g">200 g</span> <span
+                                        id="chipIngredientName">dark chocolate chips</span></li>
+                                <li><span class="qty" data-base="1" data-unit="tsp">1 tsp</span> flaky salt, for the
+                                    tops
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Method — tap as you go</h4>
+                            <div class="progress-wrap" aria-hidden="true">
+                                <div class="progress-bar"><span id="stepProgress"></span></div>
+                                <p id="stepStatus">0 of 6 steps done — oven’s still cold.</p>
+                            </div>
+                            <ol class="steps">
+                                <li><label><input type="checkbox" class="step-check"><span class="step-check-dot"
+                                                                                           aria-hidden="true"></span><span><strong>Brown the butter.</strong> Melt until amber and nutty-smelling, then cool 10 minutes.</span></label>
+                                </li>
+                                <li><label><input type="checkbox" class="step-check"><span class="step-check-dot"
+                                                                                           aria-hidden="true"></span><span><strong>Whisk sugars + butter.</strong> Add eggs one at a time, then the vanilla.</span></label>
+                                </li>
+                                <li><label><input type="checkbox" class="step-check"><span class="step-check-dot"
+                                                                                           aria-hidden="true"></span><span><strong>Fold in the dry.</strong> Flour, bicarb and salt — stop as soon as it comes together.</span></label>
+                                </li>
+                                <li><label><input type="checkbox" class="step-check"><span class="step-check-dot"
+                                                                                           aria-hidden="true"></span><span><strong>Chips in.</strong> Fold through the chocolate, reserving a handful for the tops.</span></label>
+                                </li>
+                                <li><label><input type="checkbox" class="step-check"><span class="step-check-dot"
+                                                                                           aria-hidden="true"></span><span><strong>Chill &amp; scoop.</strong> 30 minutes in the fridge, then balls on a lined tray.</span></label>
+                                </li>
+                                <li><label><input type="checkbox" class="step-check"><span class="step-check-dot"
+                                                                                           aria-hidden="true"></span><span><strong>Bake at 180°C.</strong> 10–12 minutes until edges set but middles still soft. Flaky salt!</span></label>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="bake-row">
+                        <button class="btn btn-primary" id="bakeBtn" type="button">▶ Run the demo bake</button>
+                        <button class="btn btn-ghost" id="freshTrayBtn" type="button" disabled>Fresh tray</button>
+                        <p class="bake-status" id="bakeStatus" aria-live="polite">One-minute demo bake — watch the
+                            color change.</p>
+                    </div>
+                    <div class="progress-bar bake-bar" aria-hidden="true"><span id="bakeProgress"></span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🍬 CANDY + FRUITCAKE -->
+    <section class="section candy-section" id="candy" aria-labelledby="candy-title">
+        <div class="container">
+            <p class="eyebrow">✦ The candy dish ✦</p>
+            <h2 class="section-title" id="candy-title">Bring on the candy</h2>
+            <p class="section-lead">Unwrap the foil twists, slice a fruitcake with a new surprise inside, and crack open
+                a chocolate orange.</p>
+
+            <div class="candy-grid">
+                <div class="candy-panel">
+                    <div class="panel-head">
+                        <h3>Foil-wrapped twists</h3>
+                        <p id="candyCount">0 of 6 unwrapped</p>
+                    </div>
+                    <div class="foil-grid" id="foilGrid">
+                        <button type="button" class="foil-candy"
+                                style="--foil-a:#f7c948;--foil-b:#d99a17;--core-a:#7a3f1e;--core-b:#4a2410"
+                                aria-pressed="false">
+                            <span class="candy-visual" aria-hidden="true"><span class="twist twist-left"></span><span
+                                    class="candy-core"></span><span class="twist twist-right"></span></span>
+                            <span class="candy-flavour"><strong>Chocolate orange</strong><small>Bright peel through dark chocolate.</small></span>
+                        </button>
+                        <button type="button" class="foil-candy"
+                                style="--foil-a:#ff8fab;--foil-b:#e56b8c;--core-a:#ffffff;--core-b:#ffd3dd"
+                                aria-pressed="false">
+                            <span class="candy-visual" aria-hidden="true"><span class="twist twist-left"></span><span
+                                    class="candy-core"></span><span class="twist twist-right"></span></span>
+                            <span class="candy-flavour"><strong>Peppermint crunch</strong><small>Cool, crackly, dances on the tongue.</small></span>
+                        </button>
+                        <button type="button" class="foil-candy"
+                                style="--foil-a:#b8c4ce;--foil-b:#8fa3b3;--core-a:#f7e3c3;--core-b:#d99a4e"
+                                aria-pressed="false">
+                            <span class="candy-visual" aria-hidden="true"><span class="twist twist-left"></span><span
+                                    class="candy-core"></span><span class="twist twist-right"></span></span>
+                            <span class="candy-flavour"><strong>Gingerbread truffle</strong><small>Spiced Ganache, cocoa-dusted.</small></span>
+                        </button>
+                        <button type="button" class="foil-candy"
+                                style="--foil-a:#7fc8a9;--foil-b:#4da37c;--core-a:#e9d8a6;--core-b:#b7791f"
+                                aria-pressed="false">
+                            <span class="candy-visual" aria-hidden="true"><span class="twist twist-left"></span><span
+                                    class="candy-core"></span><span class="twist twist-right"></span></span>
+                            <span class="candy-flavour"><strong>Pistachio marzipan</strong><small>Soft, green-sweet, faintly salty.</small></span>
+                        </button>
+                        <button type="button" class="foil-candy"
+                                style="--foil-a:#c9a0dc;--foil-b:#9b6bb8;--core-a:#8a4f8f;--core-b:#5b2a63"
+                                aria-pressed="false">
+                            <span class="candy-visual" aria-hidden="true"><span class="twist twist-left"></span><span
+                                    class="candy-core"></span><span class="twist twist-right"></span></span>
+                            <span class="candy-flavour"><strong>Spiced plum</strong><small>Jammy fruit, cinnamon warmth.</small></span>
+                        </button>
+                        <button type="button" class="foil-candy"
+                                style="--foil-a:#f28c5a;--foil-b:#d95f26;--core-a:#ffe8c2;--core-b:#f2b04d"
+                                aria-pressed="false">
+                            <span class="candy-visual" aria-hidden="true"><span class="twist twist-left"></span><span
+                                    class="candy-core"></span><span class="twist twist-right"></span></span>
+                            <span class="candy-flavour"><strong>Honey-butterscotch</strong><small>Sticky, golden, melts in slow ribbons.</small></span>
+                        </button>
+                    </div>
+                    <button class="btn btn-ghost" id="rewrapBtn" type="button">Wrap them up again</button>
+                </div>
+
+                <div class="candy-panel fruitcake-panel">
+                    <div class="panel-head"><h3>Random fruitcake slice</h3></div>
+                    <svg class="cake-svg" viewBox="0 0 320 230" role="img"
+                         aria-label="A slice of fruitcake studded with fruit and nuts">
+                        <defs>
+                            <clipPath id="cakeClip">
+                                <path d="M55 70 Q160 32 265 70 L245 185 Q160 205 75 185 Z"/>
+                            </clipPath>
+                        </defs>
+                        <ellipse cx="160" cy="200" rx="126" ry="16" fill="#fff" stroke="#d9bd93" stroke-width="3"/>
+                        <path d="M55 70 Q160 32 265 70 L245 185 Q160 205 75 185 Z" fill="#8a4f24" stroke="#5b2c12"
+                              stroke-width="3"/>
+                        <g id="fruitBits" clip-path="url(#cakeClip)"></g>
+                        <path d="M55 70 Q160 32 265 70 L259 104 Q232 82 207 106 Q182 80 157 104 Q132 82 107 105 Q80 85 61 101 Z"
+                              fill="#fff6e8"/>
+                    </svg>
+                    <p class="cake-name" id="cakeName">Cranberry &amp; orange snowfall loaf</p>
+                    <button class="btn btn-primary" id="fruitcakeBtn" type="button">Slice a new one 🍰</button>
+                </div>
+
+                <div class="candy-panel choc-panel">
+                    <div class="panel-head"><h3>Chocolate orange</h3></div>
+                    <button class="choc-orange" id="chocOrange" type="button" aria-pressed="false"
+                            aria-label="Crack open the chocolate orange">
+                        <svg viewBox="0 0 220 220" aria-hidden="true">
+                            <circle cx="110" cy="116" r="88" fill="#e07b24"/>
+                            <g id="orangeWedges"></g>
+                            <path d="M110 30 Q112 14 124 8" fill="none" stroke="#5b7d3a" stroke-width="6"
+                                  stroke-linecap="round"/>
+                            <ellipse cx="140" cy="16" rx="20" ry="9" fill="#2f7d4f" transform="rotate(-24 140 16)"/>
+                            <circle cx="110" cy="116" r="11" fill="#8a4a1c" stroke="#ffe2ae" stroke-width="3"/>
+                        </svg>
+                        <p class="footer-snacks" aria-hidden="true">🍪 ☕ 🍬 🍊 ❄️</p>
+                    </button>
+                    <p class="cake-name" id="chocStatus">Tap it. You know you want to hear that crack.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p class="footer-snacks" aria-hidden="true">🍪 ☕ 🍬 🍊 ❄️</p>
+    <p><strong>Winter Snacks</strong> — built with SVG steam, CSS icing and a little JavaScript sugar.</p>
+    <p class="footer-fine">Snow, spice and everything nice. Now go put the kettle on.</p>
+    <p class="footer-fine">Made by <a class="footer-signature" href="https://github.com/sparechange679">Blessings Kishindo Sabuni</a></p>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
