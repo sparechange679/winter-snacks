@@ -1,6 +1,6 @@
 # Winter Snacks
 
-A cozy, interactive winter-snack showcase built as a CodePen challenge. Customize a steaming mug, decorate a gingerbread house, scale a brown-butter chocolate chip cookie recipe, and explore a dish of holiday candy.
+A cozy, interactive winter-snack showcase built as a CodePen challenge. Customize a steaming mug, decorate a gingerbread house, scale a brown-butter chocolate chip cookie recipe, and explore a dish of holiday candy [Live Preview](https://sparechange679.github.io/winter-snacks/).
 
 ![Winter Snacks site screenshot](img/Screenshot.png)
 
